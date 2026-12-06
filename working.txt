@@ -1,0 +1,19 @@
+User question
+   │
+   ▼
+[1] Schema retriever  → picks relevant tables/columns
+   │
+   ▼
+[2] Ambiguity detector (LLM → Pydantic JSON)
+   │        ├── ambiguous → ask a clarifying question → user answers → loop back
+   ▼
+[3] SQL generator (LLM → Pydantic JSON)
+   │
+   ▼
+[4] SQL validator (SELECT only, parse check, EXPLAIN)
+   │        ├── fails → send error back to LLM, retry (max 2–3 times)
+   ▼
+[5] Execute on read-only Postgres → results
+   │
+   ▼
+[6] Answer formatter (table + plain-English summary)
